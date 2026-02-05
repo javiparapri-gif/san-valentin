@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Javier & Priscila </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+    }
+
+    img {
+      max-width: 90%;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .heart {
+      font-size: 80px;
+      cursor: pointer;
+      animation: latido 1.5s infinite;
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: subir 1s forwards;
+    }
+
+    @keyframes subir {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-80px); }
+    }
+
+    a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 22px;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+<!-- PRIMERA -->
+<section class="visible">
+  <h1>Te tengo una sorpresa </h1>
+  <p>Para descubrirla, tocá el corazón</p>
+  <div class="heart" onclick="iniciar()"></div>
+</section>
+
+<!-- SEGUNDA -->
+<section>
+  <h1>Javier & Priscila</h1>
+  <img src="foto1.jpg">
+</section>
+
+<!-- TERCERA -->
+<section>
+  <p>
+    Desde que llegaste a mi vida,<br>
+    todo empezó a tener más sentido.
+  </p>
+  <img src="foto2.jpg">
+</section>
+
+<!-- CUARTA -->
+<section>
+  <h1>Razones </h1>
+  <p>
+    • Tu sonrisa<br>
+    • Tu forma de ser<br>
+    • Cómo me hacés sentir<br>
+    • Cómo me acompañás
+  </p>
+  <img src="foto3.jpg">
+</section>
+
+<!-- QUINTA -->
+<section>
+  <h1>Señales </h1>
+  <p>
+    • El destino<br>
+    • Las coincidencias<br>
+    • Las miradas<br>
+    • El amor
+  </p>
+  <img src="foto4.jpg">
+</section>
+
+<!-- FINAL -->
+<section>
+  <h1>Confirmado oficialmente </h1>
+  <p>Eres mi San Valentín</p>
+  <img src="foto5.jpg">
+
+  <div style="margin-top:30px;">
+    <a href="https://bit.ly/Javiparapri" target="_blank">
+       javiparapri 
+    </a>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll("section");
+
+  function mostrar() {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        sec.classList.add("visible");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", mostrar);
+
+  function iniciar() {
+    document.getElementById("musica").play();
+    window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+  }
+
+  document.addEventListener("touchmove", e => {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "";
+    heart.style.left = e.touches[0].clientX + "px";
+    heart.style.top = e.touches[0].clientY + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  });
+</script>
+
+</body>
+</html>
